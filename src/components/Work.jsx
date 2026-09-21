@@ -8,24 +8,28 @@ const works = [
   {
     imgSrc: '/images/projects/LaCotorrisa.png',
     title: 'La Cotorrisa',
-    tags: ['🎨 View Figma Workflow'],
+    tags: ['🎨 View UX/UI Workflow'],
     status: 'Under Construction',
     projectLink:
       'https://www.figma.com/proto/Q4SiXbrRUkgnMX0H7OUKgB/figmaaa?node-id=155-431&p=f&t=p3iTd6BjGgVH4gPW-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=155%3A431',
   },
-
-  // --- TIER 1: The "Wow" Factor (Web3 & International Music) ---
   {
-    imgSrc: '/images/projects/LidApp.png',
-    title: 'Lid dApp',
-    tags: ['Web3', 'Base L2', 'Next.js', 'Privy Auth', 'Wagmi'],
-    projectLink: 'https://lid.pro/',
+    imgSrc: '/images/projects/twice.png',
+    title: 'TWICE Media House',
+    tags: ['Vue.js', 'GSAP', 'WebGL', 'Cloudflare'],
+    projectLink: 'https://twicemediahouse.com/',
   },
   {
-    imgSrc: '/images/projects/martingarrix1.png',
+    imgSrc: '/images/projects/martingarrix.png',
     title: 'Martin Garrix Official Site',
     tags: ['High Traffic', 'React', 'AWS', 'Multimedia', 'GSAP'],
     projectLink: 'https://martingarrix.com/',
+  },
+  {
+    imgSrc: '/images/projects/AgaveAzul.png',
+    title: 'Destileria Agave Azul',
+    tags: ['Vercel', 'Vue.js', 'Cloudflare', 'Multilingual', 'Headless CMS'],
+    projectLink: 'https://destiladoraagaveazul.mx/en/',
   },
   {
     imgSrc: '/images/projects/STMPDRCRDS.png',
@@ -33,20 +37,17 @@ const works = [
     tags: ['React', 'Headless CMS', 'AWS', 'Framer Motion'],
     projectLink: 'https://www.stmpdstudios.com/',
   },
-
-  // --- TIER 2: Enterprise & Scalable Architectures ---
+  {
+    imgSrc: '/images/projects/LidApp.png',
+    title: 'Lid dApp',
+    tags: ['Web3', 'Base L2', 'Next.js', 'Privy Auth', 'Wagmi'],
+    projectLink: 'https://lid.pro/',
+  },
   {
     imgSrc: '/images/projects/nexxus.png',
     title: 'Nexxus Protocol',
     tags: ['NextJS', 'TailwindCSS', 'Framer Motion', 'Vercel'],
-
     projectLink: 'https://nexxusprotocol.netlify.app/',
-  },
-  {
-    imgSrc: '/images/projects/AgaveAzul.png',
-    title: 'Destileria Agave Azul',
-    tags: ['Vercel', 'Vue.js', 'Cloudflare', 'Multilingual', 'Headless CMS'],
-    projectLink: 'https://destiladoraagaveazul.mx/en/',
   },
   {
     imgSrc: '/images/projects/LogoSanfer.png',
@@ -60,8 +61,6 @@ const works = [
     tags: ['Refactoring', 'Performance', 'Technical Debt', 'EdTech'],
     projectLink: 'https://tec.mx/',
   },
-
-  // --- TIER 3: Consumer Brands & High Visual Impact ---
   {
     imgSrc: '/images/projects/Ting.png',
     title: 'Ting',
@@ -73,12 +72,6 @@ const works = [
     title: 'Irix Gotas',
     tags: ['Cloudflare', 'Vue.js', 'Azure', 'SEO'],
     projectLink: 'https://irixgotas.com.ar/',
-  },
-  {
-    imgSrc: '/images/projects/microdacyn.png',
-    title: 'Microdacyn',
-    tags: ['Cloudflare', 'Vue.js', 'Azure', 'SEO'],
-    projectLink: 'https://microdacyn.com.ar/',
   },
 ];
 
