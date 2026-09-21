@@ -10,49 +10,22 @@
 import SkillsCard from './SkillsCard';
 
 const skillItem = [
+  // --- Frontend & Design ---
   {
     imgSrc: '/images/skills/next.svg',
     label: 'Next.js',
     desc: 'App Architecture',
   },
   {
-    imgSrc: '/images/skills/Typescript.svg',
-    label: 'TypeScript',
-    desc: 'Type Safety',
-  },
-  {
-    imgSrc: '/images/skills/openai.svg',
-    label: 'OpenAI API',
-    desc: 'LLM Integration',
-  },
-
-  {
     imgSrc: '/images/skills/react.svg',
     label: 'React',
     desc: 'UI Library',
   },
   {
-    imgSrc: '/images/skills/nodejs.svg',
-    label: 'Node.js',
-    desc: 'Backend Runtime',
+    imgSrc: '/images/skills/Typescript.svg',
+    label: 'TypeScript',
+    desc: 'Type Safety',
   },
-  {
-    imgSrc: '/images/skills/cloudflare.svg',
-    label: 'Cloudflare',
-    desc: 'Edge & Security',
-  },
-
-  {
-    imgSrc: '/images/skills/Ethereum.svg',
-    label: 'Ethereum',
-    desc: 'EVM Architecture',
-  },
-  {
-    imgSrc: '/images/skills/mongodb.svg',
-    label: 'MongoDB',
-    desc: 'Scalable Database',
-  },
-
   {
     imgSrc: '/images/skills/tailwindcss.svg',
     label: 'TailwindCSS',
@@ -61,12 +34,59 @@ const skillItem = [
   {
     imgSrc: '/images/skills/figma.svg',
     label: 'Figma',
-    desc: 'UI/UX Design',
+    desc: 'UI/UX & Design Systems',
+  },
+
+  // --- Backend & Data ---
+  {
+    imgSrc: '/images/skills/nodejs.svg',
+    label: 'Node.js',
+    desc: 'Backend Runtime',
+  },
+  {
+    imgSrc: '/images/skills/sql.svg',
+    label: 'SQL',
+    desc: 'Relational Architecture',
+  },
+  {
+    imgSrc: '/images/skills/mongodb.svg',
+    label: 'MongoDB',
+    desc: 'Scalable Database',
+  },
+  {
+    imgSrc: '/images/skills/Ethereum.svg',
+    label: 'Solidity',
+    desc: 'EVM Architecture',
+  },
+  {
+    imgSrc: '/images/skills/aws.svg',
+    label: 'AWS',
+    desc: 'Cloud Infrastructure',
+  },
+  {
+    imgSrc: '/images/skills/cloudflare.svg',
+    label: 'Cloudflare',
+    desc: 'Edge & Security',
+  },
+  {
+    imgSrc: '/images/skills/AIEcosystem.svg',
+    label: 'AI Ecosystem',
+    desc: 'LLM Integration',
   },
   {
     imgSrc: '/images/skills/adobe.svg',
     label: 'Adobe CC',
     desc: 'Multimedia Creation',
+  },
+  {
+    imgSrc: '/images/skills/docker.svg',
+    label: 'Docker',
+    desc: 'Containerization',
+  },
+  {
+    imgSrc: '/images/skills/learning.svg',
+    label: 'Always Learning',
+    desc: 'Currently: CS50, AWS Data Analytics',
   },
 ];
 

@@ -6,11 +6,11 @@
 const aboutItems = [
   {
     label: 'Global Projects',
-    number: 22,
+    number: 24,
   },
   {
     label: 'Years of Experience',
-    number: 6,
+    number: 7,
   },
 ];
 
@@ -20,7 +20,7 @@ const About = () => {
       <div className="container">
         <div className="bg-zinc-800/50 p-7 rounded-2xl md:p-12 reveal-up">
           <p className="text-zinc-300 mb-4 md:mb-8 md:text-xl md:max-w-[90ch] text-justify">
-            Welcome! I&apos;m Braulio, a{' '}
+            Welcome! I&apos;m Stefano, a{' '}
             <span className="text-zinc-100 font-medium">
               Senior Full Stack Engineer
             </span>{' '}
@@ -43,7 +43,6 @@ const About = () => {
                     +
                   </span>
                 </div>
-
                 <p className="text-sm text-zinc-400">{label}</p>
               </div>
             ))}
