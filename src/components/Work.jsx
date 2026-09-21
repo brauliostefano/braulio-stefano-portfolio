@@ -19,7 +19,7 @@ const works = [
     imgSrc: '/images/projects/LidApp.png',
     title: 'Lid dApp',
     tags: ['Web3', 'Base L2', 'Next.js', 'Privy Auth', 'Wagmi'],
-    projectLink: 'https://app.lid.pro/',
+    projectLink: 'https://lid.pro/',
   },
   {
     imgSrc: '/images/projects/martingarrix1.png',
@@ -53,12 +53,6 @@ const works = [
     title: 'Sanfer Labs Ecosystem',
     tags: ['React', 'Azure DevOps', 'Docker'],
     projectLink: 'https://sanfer.com.mx/',
-  },
-  {
-    imgSrc: '/images/projects/LidSite.png',
-    title: 'Lid Landing',
-    tags: ['Brand Identity', 'Next.js', 'TailwindCSS', 'Vercel'],
-    projectLink: 'https://lid.pro/',
   },
   {
     imgSrc: '/images/projects/TecnologicoDeMonterrey.png',
