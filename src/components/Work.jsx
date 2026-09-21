@@ -23,7 +23,7 @@ const works = [
   },
   {
     imgSrc: '/images/projects/martingarrix1.png',
-    title: 'Martin Garrix Website',
+    title: 'Martin Garrix Official Site',
     tags: ['High Traffic', 'React', 'AWS', 'Multimedia', 'GSAP'],
     projectLink: 'https://martingarrix.com/',
   },
@@ -72,7 +72,7 @@ const works = [
     imgSrc: '/images/projects/Ting.png',
     title: 'Ting',
     tags: ['Vue.js', 'Interactive UI', 'Azure', 'Motion'],
-    projectLink: 'https://ting.com.mx/',
+    projectLink: 'https://tingmexico.netlify.app/',
   },
   {
     imgSrc: '/images/projects/Irix.png',
