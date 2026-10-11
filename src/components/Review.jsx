@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import ReviewCard from './ReviewCard';
@@ -6,10 +6,11 @@ import ReviewCard from './ReviewCard';
 const ArrowLeft = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
+    width="24"
     height="24"
     viewBox="0 -960 960 960"
-    width="24"
     fill="currentColor"
+    aria-hidden="true"
   >
     <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />
   </svg>
@@ -18,10 +19,11 @@ const ArrowLeft = () => (
 const ArrowRight = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
+    width="24"
     height="24"
     viewBox="0 -960 960 960"
-    width="24"
     fill="currentColor"
+    aria-hidden="true"
   >
     <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
   </svg>
@@ -60,65 +62,249 @@ const reviews = [
 
 const Review = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const containerRef = useRef(null);
+  const [maxIndex, setMaxIndex] = useState(reviews.length - 1);
 
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  const touchStartX = useRef(null);
+  const currentIndexRef = useRef(currentIndex);
+
+  // Mantener disponible el índice actual para el evento resize.
+  currentIndexRef.current = currentIndex;
+
+  /*
+   * Calcula cuánto puede desplazarse el carrusel según
+   * el ancho real del contenedor y las tarjetas.
+   */
+  const getLayoutForIndex = (index) => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+
+    if (!viewport || !track || !track.children.length) {
+      return null;
+    }
+
+    const cards = Array.from(track.children);
+
+    const maxX = Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+    /*
+     * Identifica la última posición útil.
+     * Así evitamos avanzar varias veces cuando todo el
+     * contenido restante ya cabe dentro del viewport.
+     */
+    const firstCardAtEnd = cards.findIndex(
+      (card) => card.offsetLeft >= maxX - 1,
+    );
+
+    const calculatedMaxIndex =
+      maxX <= 1 ? 0 : firstCardAtEnd === -1 ? cards.length - 1 : firstCardAtEnd;
+
+    setMaxIndex((previous) =>
+      previous === calculatedMaxIndex ? previous : calculatedMaxIndex,
+    );
+
+    const safeIndex = Math.min(index, calculatedMaxIndex);
+    const targetX = Math.min(cards[safeIndex].offsetLeft, maxX);
+
+    return {
+      targetX,
+      maxIndex: calculatedMaxIndex,
+    };
+  };
+
+  /*
+   * Animación del carrusel.
+   * No depende de un ancho fijo como 420 px.
+   */
   useGSAP(() => {
-    const cardWidth = 420;
+    const track = trackRef.current;
+    const layout = getLayoutForIndex(currentIndex);
 
-    gsap.to(containerRef.current, {
-      x: -(currentIndex * cardWidth),
-      duration: 0.5,
+    if (!track || !layout) return;
+
+    const reduceMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+
+    gsap.to(track, {
+      x: -layout.targetX,
+      duration: reduceMotion ? 0 : 0.45,
       ease: 'power2.out',
+      overwrite: 'auto',
     });
   }, [currentIndex]);
 
+  /*
+   * Recalcular las posiciones cuando cambia el ancho
+   * de la ventana o se modifica la orientación móvil.
+   */
+  useEffect(() => {
+    const handleResize = () => {
+      const layout = getLayoutForIndex(currentIndexRef.current);
+
+      if (!layout || !trackRef.current) return;
+
+      if (currentIndexRef.current > layout.maxIndex) {
+        setCurrentIndex(layout.maxIndex);
+      }
+
+      gsap.set(trackRef.current, {
+        x: -layout.targetX,
+      });
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev === reviews.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((previous) => Math.min(previous + 1, maxIndex));
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev === 0 ? reviews.length - 1 : prev - 1));
+    setCurrentIndex((previous) => Math.max(previous - 1, 0));
+  };
+
+  /*
+   * Navegación por gesto horizontal en móviles.
+   * El desplazamiento vertical de la página se conserva.
+   */
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event) => {
+    const startX = touchStartX.current;
+    touchStartX.current = null;
+
+    if (startX === null) return;
+
+    const endX = event.changedTouches[0]?.clientX;
+
+    if (typeof endX !== 'number') return;
+
+    const deltaX = endX - startX;
+    const threshold = 45;
+
+    if (deltaX < -threshold) {
+      nextSlide();
+    } else if (deltaX > threshold) {
+      prevSlide();
+    }
   };
 
   return (
-    <section id="reviews" className="section overflow-hidden">
+    <section
+      id="reviews"
+      className="section overflow-hidden"
+      aria-labelledby="reviews-heading"
+    >
+      {/* Encabezado y controles */}
       <div className="container mb-8">
-        <div className="flex items-center justify-between">
-          <h2 className="headline-2 reveal-up">What people say</h2>
-          <div className="flex gap-2">
-            <button
-              onClick={prevSlide}
-              className="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 transition-colors active:scale-95 border border-zinc-700/50"
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              onClick={nextSlide}
-              className="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 transition-colors active:scale-95 border border-zinc-700/50"
-            >
-              <ArrowRight />
-            </button>
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <h2 id="reviews-heading" className="headline-2 reveal-up">
+            What people say
+          </h2>
+
+          {maxIndex > 0 && (
+            <div className="flex items-center gap-3">
+              <span
+                className="mr-1 whitespace-nowrap text-sm font-medium tabular-nums text-zinc-400"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {String(currentIndex + 1).padStart(2, '0')}
+                <span className="mx-1.5 text-zinc-600">/</span>
+                {String(maxIndex + 1).padStart(2, '0')}
+              </span>
+
+              <button
+                type="button"
+                onClick={prevSlide}
+                disabled={currentIndex === 0}
+                aria-label="Previous reviews"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-700/60 bg-zinc-800 text-zinc-100 transition-colors hover:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ArrowLeft />
+              </button>
+
+              <button
+                type="button"
+                onClick={nextSlide}
+                disabled={currentIndex >= maxIndex}
+                aria-label="Next reviews"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-700/60 bg-zinc-800 text-zinc-100 transition-colors hover:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ArrowRight />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Carrusel */}
+      <div className="pl-4 sm:pl-6 lg:pl-8">
+        <div
+          ref={viewportRef}
+          className="overflow-hidden touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={() => {
+            touchStartX.current = null;
+          }}
+        >
+          <div
+            ref={trackRef}
+            className="relative flex w-max items-stretch gap-6 sm:gap-8 lg:gap-28 will-change-transform"
+          >
+            {reviews.map(({ content, name, imgSrc, company }) => (
+              <div
+                key={name}
+                className="w-[85vw] max-w-[320px] shrink-0 md:w-[400px]"
+              >
+                <ReviewCard
+                  name={name}
+                  imgSrc={imgSrc}
+                  company={company}
+                  content={content}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>
-      {/* 2. CARRUSEL FULL WIDTH (Fuera del container) */}
-      <div className="w-full overflow-hidden pl-4 md:pl-8">
-        <div
-          ref={containerRef}
-          className="flex gap-10 w-fit will-change-transform"
-        >
-          {reviews.map(({ content, name, imgSrc, company }, key) => (
-            <div key={key} className="w-[320px] md:w-[400px] shrink-0">
-              <ReviewCard
-                name={name}
-                imgSrc={imgSrc}
-                company={company}
-                content={content}
-              />
-            </div>
-          ))}
+
+      {/* Indicadores de navegación */}
+      {maxIndex > 0 && (
+        <div className="mt-5 pl-4 sm:pl-6 lg:pl-8">
+          <div
+            className="flex items-center gap-1"
+            aria-label="Review carousel positions"
+          >
+            {Array.from({ length: maxIndex + 1 }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setCurrentIndex(index)}
+                aria-label={`Go to review position ${index + 1}`}
+                aria-current={currentIndex === index ? 'true' : undefined}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    currentIndex === index
+                      ? 'w-6 bg-zinc-100'
+                      : 'w-1.5 bg-zinc-600 hover:bg-zinc-400'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 };

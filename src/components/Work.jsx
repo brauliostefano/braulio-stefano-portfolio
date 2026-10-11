@@ -2,6 +2,7 @@
  * @copyright 2024 Braulio Stefano
  * @license Apache-2.0
  */
+
 import ProjectCard from './ProjectCard';
 
 const works = [
@@ -27,7 +28,7 @@ const works = [
   },
   {
     imgSrc: '/images/projects/AgaveAzul.png',
-    title: 'Destileria Agave Azul',
+    title: 'Destilería Agave Azul',
     tags: ['Vercel', 'Vue.js', 'Cloudflare', 'Multilingual', 'Headless CMS'],
     projectLink: 'https://destiladoraagaveazul.mx/en/',
   },
@@ -46,7 +47,7 @@ const works = [
   {
     imgSrc: '/images/projects/nexxus.png',
     title: 'Nexxus Protocol',
-    tags: ['NextJS', 'TailwindCSS', 'Framer Motion', 'Vercel'],
+    tags: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
     projectLink: 'https://nexxusprotocol.netlify.app/',
   },
   {
@@ -77,19 +78,21 @@ const works = [
 
 const Work = () => {
   return (
-    <section id="work" className="section">
+    <section id="work" className="section" aria-labelledby="work-heading">
       <div className="container">
-        <h2 className="headline-2 mb-8 reveal-up">My Portfolio Highlights</h2>
+        <h2 id="work-heading" className="headline-2 mb-8 reveal-up">
+          My Portfolio Highlights
+        </h2>
 
-        <div className="grid gap-x-4 gap-y-5 grid-cols-[repeat(auto-fill,_minmax(280px,_1fr))]">
-          {works.map(({ imgSrc, title, tags, projectLink, status }, key) => (
+        <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {works.map(({ imgSrc, title, tags, projectLink, status }) => (
             <ProjectCard
-              key={key}
+              key={title}
               imgSrc={imgSrc}
-              status={status}
               title={title}
               tags={tags}
               projectLink={projectLink}
+              status={status}
               classes="reveal-up"
             />
           ))}
