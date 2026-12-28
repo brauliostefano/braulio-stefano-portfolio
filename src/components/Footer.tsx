@@ -3,46 +3,18 @@
  * @license Apache-2.0
  */
 
-/**
- * Components
- */
-
 const sitemap = [
-  {
-    label: 'Home',
-    href: '#home',
-  },
-  {
-    label: 'About',
-    href: '#about',
-  },
-  {
-    label: 'Work',
-    href: '#work',
-  },
-  {
-    label: 'Reviews',
-    href: '#reviews',
-  },
-  {
-    label: 'Contact me',
-    href: '#contact',
-  },
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'Contact me', href: '#contact' },
 ];
 
 const socials = [
-  {
-    label: 'GitHub',
-    href: 'https://github.com/brauliostefano',
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/brauliostefano/',
-  },
-  {
-    label: 'CodePen',
-    href: 'https://codepen.io/brauliostefano/',
-  },
+  { label: 'GitHub', href: 'https://github.com/brauliostefano' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/brauliostefano/' },
+  { label: 'CodePen', href: 'https://codepen.io/brauliostefano/' },
 ];
 
 const Footer = () => {
@@ -54,13 +26,6 @@ const Footer = () => {
             <h2 className="headline-1 mb-8 lg:max-w-[12ch] reveal-up">
               Let&apos;s work together today!
             </h2>
-
-            {/* <ButtonPrimary
-                            href="mailto:brauliostefanov@gmail.com"
-                            label="Start project"
-                            icon="chevron_right"
-                            classes="reveal-up"
-                        /> */}
           </div>
 
           <div className="grid grid-cols-2 gap-4 lg:pl-20">
@@ -91,6 +56,7 @@ const Footer = () => {
                     <a
                       href={href}
                       target="_blank"
+                      rel="noreferrer"
                       className="block text-sm text-zinc-400 py-1 
                                             transition-colors hover:text-zinc-200 reveal-up"
                     >

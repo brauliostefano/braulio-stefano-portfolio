@@ -3,17 +3,20 @@
  * @license Apache-2.0
  */
 
-import PropTypes from 'prop-types';
+interface ReviewCardProps {
+  content: string;
+  imgSrc: string;
+  name: string;
+  company: string;
+}
 
-// Definimos los items de las estrellas (5 estrellas)
 const ratings = new Array(5).fill({
   style: { fontVariationSettings: '"FILL" 1' },
 });
 
-const ReviewCard = ({ content, imgSrc, name, company }) => {
+const ReviewCard = ({ content, imgSrc, name, company }: ReviewCardProps) => {
   return (
     <div className="bg-zinc-800 p-5 rounded-xl min-w-[320px] flex flex-col lg:min-w-[420px] border border-zinc-700/50 hover:bg-zinc-700/40 transition-colors">
-      {/* Estrellas */}
       <div className="flex items-center gap-1 mb-3">
         {ratings.map(({ style }, key) => (
           <span
@@ -47,14 +50,6 @@ const ReviewCard = ({ content, imgSrc, name, company }) => {
       </div>
     </div>
   );
-};
-
-// CORREGIDO: propTypes con 'p' minúscula
-ReviewCard.propTypes = {
-  content: PropTypes.string.isRequired,
-  imgSrc: PropTypes.string.isRequired,
-  name: PropTypes.string.isRequired,
-  company: PropTypes.string.isRequired,
 };
 
 export default ReviewCard;

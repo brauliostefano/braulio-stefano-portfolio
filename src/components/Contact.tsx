@@ -3,7 +3,15 @@
  * @license Apache-2.0
  */
 
-const socialLinks = [
+import type { ReactNode } from 'react';
+
+interface SocialLink {
+  href: string;
+  icon: ReactNode;
+  alt: string;
+}
+
+const socialLinks: SocialLink[] = [
     {
         href: 'https://github.com/brauliostefano',
         icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -19,7 +27,6 @@ const socialLinks = [
         alt: 'LinkedIn'
     },
 ];
-
 
 const Contact = () => {
     return (
@@ -44,6 +51,7 @@ const Contact = () => {
                                 key={key}
                                 href={href}
                                 target="_blank"
+                                rel="noreferrer"
                                 className="w-12 h-12 grid place-items-center ring-inset ring-2 ring-zinc-50/5 rounded-lg transition[background-color,color] hover:bg-zinc-50 hover:text-zinc-950 active:bg-zinc-50/80 reveal-up"
                             >
                                 {icon}

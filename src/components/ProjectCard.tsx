@@ -3,9 +3,16 @@
  * @license Apache-2.0
  */
 
-import PropTypes from 'prop-types';
+interface ProjectCardProps {
+  imgSrc: string;
+  title: string;
+  tags: string[];
+  projectLink: string;
+  classes?: string;
+  status?: string;
+}
 
-const ProjectCard = ({ imgSrc, title, tags, projectLink, classes, status }) => {
+const ProjectCard = ({ imgSrc, title, tags, projectLink, classes, status }: ProjectCardProps) => {
   return (
     <div
       className={
@@ -57,19 +64,10 @@ const ProjectCard = ({ imgSrc, title, tags, projectLink, classes, status }) => {
       </div>
 
       {projectLink && projectLink !== '#' && (
-        <a href={projectLink} target="_blank" className="absolute inset-0"></a>
+        <a href={projectLink} target="_blank" rel="noreferrer" className="absolute inset-0"></a>
       )}
     </div>
   );
-};
-
-ProjectCard.propTypes = {
-  imgSrc: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  tags: PropTypes.arrayOf(PropTypes.string).isRequired,
-  projectLink: PropTypes.string.isRequired,
-  classes: PropTypes.string,
-  status: PropTypes.string,
 };
 
 export default ProjectCard;

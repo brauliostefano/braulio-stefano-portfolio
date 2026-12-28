@@ -4,14 +4,8 @@
  */
 
 const aboutItems = [
-  {
-    label: 'Global Projects',
-    number: 24,
-  },
-  {
-    label: 'Years of Experience',
-    number: 7,
-  },
+  { label: 'Global Projects', number: 24 },
+  { label: 'Years of Experience', number: 7 },
 ];
 
 const About = () => {

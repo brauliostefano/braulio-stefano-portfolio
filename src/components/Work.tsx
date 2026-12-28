@@ -5,7 +5,15 @@
 
 import ProjectCard from './ProjectCard';
 
-const works = [
+interface WorkItem {
+  imgSrc: string;
+  title: string;
+  tags: string[];
+  status?: string;
+  projectLink: string;
+}
+
+const works: WorkItem[] = [
   {
     imgSrc: '/images/projects/LaCotorrisa.png',
     title: 'La Cotorrisa',

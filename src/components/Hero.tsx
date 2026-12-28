@@ -3,12 +3,7 @@
  * @license Apache-2.0
  */
 
-/**
- * Compoonents
- */
-
 import { ButtonOutline } from './Button';
-
 import CV from '../components/CV.pdf';
 
 const Hero = () => {
@@ -47,12 +42,10 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* TÍTULO PRINCIPAL: Directo y Senior */}
           <h2 className="headline-1 max-w-[20ch] sm:max-w-[25ch] lg:max-w-[30ch] mt-5 mb-4 text-zinc-50">
             Full Stack Engineer
           </h2>
 
-          {/* SUBTÍTULO: Tu propuesta de valor "Pitch" */}
           <p className="text-zinc-400 text-lg leading-relaxed mb-8 lg:mb-10 max-w-[50ch]">
             Specialized in building scalable ecosystems, high-performance UIs,
             and decentralized applications for global brands like{' '}

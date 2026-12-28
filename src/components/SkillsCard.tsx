@@ -3,15 +3,14 @@
  * @license Apache-2.0
  */
 
-/**
- * Node modules
- */
+interface SkillsCardProps {
+  imgSrc: string;
+  label: string;
+  desc: string;
+  classes?: string;
+}
 
-import PropTypes from 'prop-types';
-
-// import React from 'react';
-
-const SkillsCard = ({ imgSrc, label, desc, classes }) => {
+const SkillsCard = ({ imgSrc, label, desc, classes }: SkillsCardProps) => {
   return (
     <div
       className={
@@ -29,13 +28,6 @@ const SkillsCard = ({ imgSrc, label, desc, classes }) => {
       </div>
     </div>
   );
-};
-
-SkillsCard.propTypes = {
-  imgSrc: PropTypes.string.isRequired,
-  label: PropTypes.string.isRequired,
-  desc: PropTypes.string.isRequired,
-  classes: PropTypes.string,
 };
 
 export default SkillsCard;

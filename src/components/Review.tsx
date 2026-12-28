@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, type TouchEvent } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import ReviewCard from './ReviewCard';
@@ -29,7 +29,14 @@ const ArrowRight = () => (
   </svg>
 );
 
-const reviews = [
+interface ReviewItem {
+  content: string;
+  name: string;
+  imgSrc: string;
+  company: string;
+}
+
+const reviews: ReviewItem[] = [
   {
     content:
       'Managing this project meant dealing with some very outdated infrastructure that was holding the client back. Stefano took charge of the entire migration and moved everything to a modern setup that is fast and stable. He implemented the new content system and translation features perfectly and the client was extremely happy with the upgrade.',
@@ -60,13 +67,18 @@ const reviews = [
   },
 ];
 
+interface Layout {
+  targetX: number;
+  maxIndex: number;
+}
+
 const Review = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [maxIndex, setMaxIndex] = useState(reviews.length - 1);
 
-  const viewportRef = useRef(null);
-  const trackRef = useRef(null);
-  const touchStartX = useRef(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
   const currentIndexRef = useRef(currentIndex);
 
   // Mantener disponible el índice actual para el evento resize.
@@ -76,7 +88,7 @@ const Review = () => {
    * Calcula cuánto puede desplazarse el carrusel según
    * el ancho real del contenedor y las tarjetas.
    */
-  const getLayoutForIndex = (index) => {
+  const getLayoutForIndex = (index: number): Layout | null => {
     const viewport = viewportRef.current;
     const track = trackRef.current;
 
@@ -84,7 +96,7 @@ const Review = () => {
       return null;
     }
 
-    const cards = Array.from(track.children);
+    const cards = Array.from(track.children) as HTMLElement[];
 
     const maxX = Math.max(0, track.scrollWidth - viewport.clientWidth);
 
@@ -172,11 +184,11 @@ const Review = () => {
    * Navegación por gesto horizontal en móviles.
    * El desplazamiento vertical de la página se conserva.
    */
-  const handleTouchStart = (event) => {
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     touchStartX.current = event.touches[0]?.clientX ?? null;
   };
 
-  const handleTouchEnd = (event) => {
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
     const startX = touchStartX.current;
     touchStartX.current = null;
 
