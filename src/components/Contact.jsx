@@ -20,7 +20,6 @@ const socialLinks = [
     },
 ];
 
-import React from 'react'
 
 const Contact = () => {
     return (
@@ -71,8 +70,8 @@ const Contact = () => {
 
                             <input
                                 type="text"
-                                name=""
-                                id=""
+                                name="name"
+                                id="name"
                                 autoComplete='name'
                                 required
                                 placeholder='Braulio Stefano'

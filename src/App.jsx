@@ -38,7 +38,7 @@ const App = () => {
         scrollTrigger: {
           trigger: element,
           start: '-200 bottom',
-          end: 'bttom 80%',
+          end: 'bottom 80%',
           scrub: true,
         },
         y: 0,

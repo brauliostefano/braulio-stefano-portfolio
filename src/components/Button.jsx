@@ -7,7 +7,6 @@
  * Node Modules
  */
 
-import React from "react"
 import PropTypes from "prop-types"
 
 /**
@@ -57,7 +56,7 @@ const ButtonPrimary = ({
     }
 }
 
-ButtonPrimary.PropTypes = {
+ButtonPrimary.propTypes = {
     label: PropTypes.string.isRequired,
     href: PropTypes.string,
     target: PropTypes.string,
@@ -112,7 +111,7 @@ const ButtonOutline = ({
     }
 }
 
-ButtonOutline.PropTypes = {
+ButtonOutline.propTypes = {
     label: PropTypes.string.isRequired,
     href: PropTypes.string,
     target: PropTypes.string,
