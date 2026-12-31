@@ -1,8 +1,3 @@
-/**
- * @copyright 2024 Braulio Stefano
- * @license Apache-2.0
- */
-
 interface ButtonProps {
   href?: string;
   target?: string;
@@ -10,10 +5,6 @@ interface ButtonProps {
   icon?: string;
   classes?: string;
 }
-
-/**
- * Primary Button
- */
 
 const ButtonPrimary = ({
   href,
@@ -48,10 +39,6 @@ const ButtonPrimary = ({
     );
   }
 };
-
-/**
- *  Outline Button
- */
 
 const ButtonOutline = ({
   href,

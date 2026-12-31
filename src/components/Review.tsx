@@ -81,13 +81,8 @@ const Review = () => {
   const touchStartX = useRef<number | null>(null);
   const currentIndexRef = useRef(currentIndex);
 
-  // Mantener disponible el índice actual para el evento resize.
   currentIndexRef.current = currentIndex;
 
-  /*
-   * Calcula cuánto puede desplazarse el carrusel según
-   * el ancho real del contenedor y las tarjetas.
-   */
   const getLayoutForIndex = (index: number): Layout | null => {
     const viewport = viewportRef.current;
     const track = trackRef.current;
@@ -100,11 +95,6 @@ const Review = () => {
 
     const maxX = Math.max(0, track.scrollWidth - viewport.clientWidth);
 
-    /*
-     * Identifica la última posición útil.
-     * Así evitamos avanzar varias veces cuando todo el
-     * contenido restante ya cabe dentro del viewport.
-     */
     const firstCardAtEnd = cards.findIndex(
       (card) => card.offsetLeft >= maxX - 1,
     );
@@ -125,10 +115,6 @@ const Review = () => {
     };
   };
 
-  /*
-   * Animación del carrusel.
-   * No depende de un ancho fijo como 420 px.
-   */
   useGSAP(() => {
     const track = trackRef.current;
     const layout = getLayoutForIndex(currentIndex);
@@ -146,10 +132,6 @@ const Review = () => {
     });
   }, [currentIndex]);
 
-  /*
-   * Recalcular las posiciones cuando cambia el ancho
-   * de la ventana o se modifica la orientación móvil.
-   */
   useEffect(() => {
     const handleResize = () => {
       const layout = getLayoutForIndex(currentIndexRef.current);
@@ -180,10 +162,6 @@ const Review = () => {
     setCurrentIndex((previous) => Math.max(previous - 1, 0));
   };
 
-  /*
-   * Navegación por gesto horizontal en móviles.
-   * El desplazamiento vertical de la página se conserva.
-   */
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     touchStartX.current = event.touches[0]?.clientX ?? null;
   };
@@ -214,7 +192,6 @@ const Review = () => {
       className="section overflow-hidden"
       aria-labelledby="reviews-heading"
     >
-      {/* Encabezado y controles */}
       <div className="container mb-8">
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h2 id="reviews-heading" className="headline-2 reveal-up">
@@ -257,7 +234,6 @@ const Review = () => {
         </div>
       </div>
 
-      {/* Carrusel */}
       <div className="pl-4 sm:pl-6 lg:pl-8">
         <div
           ref={viewportRef}
@@ -289,7 +265,6 @@ const Review = () => {
         </div>
       </div>
 
-      {/* Indicadores de navegación */}
       {maxIndex > 0 && (
         <div className="mt-5 pl-4 sm:pl-6 lg:pl-8">
           <div

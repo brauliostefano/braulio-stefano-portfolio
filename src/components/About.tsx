@@ -1,8 +1,3 @@
-/**
- * @copyright 2024 Braulio Stefano
- * @license Apache-2.0
- */
-
 const aboutItems = [
   { label: 'Global Projects', number: 24 },
   { label: 'Years of Experience', number: 7 },

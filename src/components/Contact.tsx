@@ -1,8 +1,3 @@
-/**
- * @copyright 2024 Braulio Stefano
- * @license Apache-2.0
- */
-
 import type { ReactNode } from 'react';
 
 interface SocialLink {

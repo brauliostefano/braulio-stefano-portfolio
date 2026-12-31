@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* --------------------------------------- */
-/* BASE */
-/* --------------------------------------- */
-
 html {
   scroll-behavior: smooth;
 }
@@ -13,10 +9,6 @@ html {
 body {
   @apply bg-zinc-900 text-zinc-50 h-[200vh];
 }
-
-/* --------------------------------------- */
-/* TYPOGRAPHY */
-/* --------------------------------------- */
 
 .headline-1,
 .headline-2 {
@@ -37,10 +29,6 @@ body {
 .title-1 {
   @apply text-[22px] font-normal;
 }
-
-/* --------------------------------------- */
-/* UTILITIES */
-/* --------------------------------------- */
 
 .material-symbols-rounded {
   @apply w-[1rem] h-[1rem] overflow-hidden;
@@ -67,10 +55,6 @@ body {
   @apply translate-y-20 opacity-0;
 }
 
-/* --------------------------------------- */
-/* COMPONENTS */
-/* --------------------------------------- */
-
 .menu-btn {
   @apply grid place-items-center 
   h-10 w-10 rounded-xl border-2 border-white 
@@ -79,10 +63,6 @@ body {
   shadow-md backdrop-blur-3xl
   transition-all duration-150 ease-in-out;
 }
-
-/* --------------------------------------- */
-/* NavBar */
-/* --------------------------------------- */
 
 .navbar {
   @apply absolute top-full mt-2 right-0 min-w-40 p-2 bg-zinc-50/10 rounded-2xl ring-inset ring-1 ring-zinc-50/5 scale-90 isolate blur-sm opacity-0 invisible transition-[opacity,transform,filter] md:static md:flex md:items-center md:mt-0 md:opacity-100 md:blur-0 md:visible md:scale-100 backdrop-blur-2xl;
@@ -103,10 +83,6 @@ body {
 .navbar .active-box {
   @apply absolute bg-zinc-50 rounded-lg -z-10 transition-all duration-500;
 }
-
-/* --------------------------------------- */
-/* Button */
-/* --------------------------------------- */
 
 .btn {
   @apply max-w-max h-9 flex items-center justify-center gap-2 px-4 rounded-xl font-medium text-sm ring-1 ring-zinc-50/5 ring-inset transition-[background-color];
@@ -132,10 +108,6 @@ body {
   @apply h-11 bg-zinc-800 hover:bg-zinc-700 
     active:bg-zinc-800;
 }
-
-/* --------------------------------------- */
-/* Text Field */
-/* --------------------------------------- */
 
 .label {
   @apply block text-zinc-200 text-sm font-normal mb-2;
