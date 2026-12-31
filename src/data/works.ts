@@ -1,17 +1,17 @@
-import ProjectCard from './ProjectCard';
-
-interface WorkItem {
+export interface WorkItem {
   imgSrc: string;
   title: string;
+  kind?: string;
   tags: string[];
   status?: string;
   projectLink: string;
 }
 
-const works: WorkItem[] = [
+export const works: WorkItem[] = [
   {
     imgSrc: '/images/projects/LaCotorrisa.png',
     title: 'La Cotorrisa',
+    kind: 'UX/UI · Prototype',
     tags: ['🎨 View UX/UI Workflow'],
     status: 'Under Construction',
     projectLink:
@@ -20,89 +20,71 @@ const works: WorkItem[] = [
   {
     imgSrc: '/images/projects/twice.png',
     title: 'TWICE Media House',
+    kind: 'Agency website',
     tags: ['Vue.js', 'GSAP', 'WebGL', 'Cloudflare'],
     projectLink: 'https://twicemediahouse.com/',
   },
   {
     imgSrc: '/images/projects/martingarrix.png',
     title: 'Martin Garrix Official Site',
+    kind: 'Artist website',
     tags: ['High Traffic', 'React', 'AWS', 'Multimedia', 'GSAP'],
     projectLink: 'https://martingarrix.com/',
   },
   {
     imgSrc: '/images/projects/AgaveAzul.png',
     title: 'Destilería Agave Azul',
+    kind: 'Brand website',
     tags: ['Vercel', 'Vue.js', 'Cloudflare', 'Multilingual', 'Headless CMS'],
     projectLink: 'https://destiladoraagaveazul.mx/en/',
   },
   {
     imgSrc: '/images/projects/STMPDRCRDS.png',
     title: 'STMPD RCRDS Studios',
+    kind: 'Record label website',
     tags: ['React', 'Headless CMS', 'AWS', 'Framer Motion'],
     projectLink: 'https://www.stmpdstudios.com/',
   },
   {
     imgSrc: '/images/projects/LidApp.png',
     title: 'Lid dApp',
+    kind: 'Web3 SaaS',
     tags: ['Web3', 'Base L2', 'Next.js', 'Privy Auth', 'Wagmi'],
     projectLink: 'https://lid.pro/',
   },
   {
     imgSrc: '/images/projects/nexxus.png',
     title: 'Nexxus Protocol',
+    kind: 'Streaming platform',
     tags: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
     projectLink: 'https://nexxusprotocol.netlify.app/',
   },
   {
     imgSrc: '/images/projects/LogoSanfer.png',
     title: 'Sanfer Labs Ecosystem',
+    kind: 'Corporate platform',
     tags: ['React', 'Azure DevOps', 'Docker'],
     projectLink: 'https://sanfer.com.mx/',
   },
   {
     imgSrc: '/images/projects/TecnologicoDeMonterrey.png',
     title: 'Tecnológico de Monterrey',
+    kind: 'Education platform',
     tags: ['Refactoring', 'Performance', 'Technical Debt', 'EdTech'],
     projectLink: 'https://tec.mx/',
   },
   {
     imgSrc: '/images/projects/Ting.png',
     title: 'Ting',
+    kind: 'Brand website',
     tags: ['Vue.js', 'Interactive UI', 'Azure', 'Motion'],
     projectLink: 'https://tingmexico.netlify.app/',
   },
   {
     imgSrc: '/images/projects/Irix.png',
     title: 'Irix Gotas',
+    kind: 'Brand website',
     tags: ['Cloudflare', 'Vue.js', 'Azure', 'SEO'],
     projectLink: 'https://irixgotas.com.ar/',
   },
 ];
-
-const Work = () => {
-  return (
-    <section id="work" className="section" aria-labelledby="work-heading">
-      <div className="container">
-        <h2 id="work-heading" className="headline-2 mb-8 reveal-up">
-          My Portfolio Highlights
-        </h2>
-
-        <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {works.map(({ imgSrc, title, tags, projectLink, status }) => (
-            <ProjectCard
-              key={title}
-              imgSrc={imgSrc}
-              title={title}
-              tags={tags}
-              projectLink={projectLink}
-              status={status}
-              classes="reveal-up"
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default Work;

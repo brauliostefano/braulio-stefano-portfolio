@@ -5,14 +5,19 @@ import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-import Hero from './components/Hero';
 import Header from './components/Header';
-import About from './components/About';
-import Skill from './components/Skills';
-import Work from './components/Work';
-import Review from './components/Review';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import WorkXReveal from './components/WorkXReveal';
+
+import StudioHero from './components/StudioHero';
+import StudioMarquee from './components/StudioMarquee';
+import StudioAbout from './components/StudioAbout';
+import Services from './components/Services';
+import StudioWork from './components/StudioWork';
+import StudioPhotography from './components/StudioPhotography';
+import StudioSkills from './components/StudioSkills';
+import StudioTestimonials from './components/StudioTestimonials';
+import StudioFaqs from './components/StudioFaqs';
+import StudioFooter from './components/StudioFooter';
 
 const App = () => {
   useGSAP(() => {
@@ -35,17 +40,29 @@ const App = () => {
   });
 
   return (
-    <ReactLenis root>
+    <ReactLenis
+      root
+      options={{
+        duration: 1.7,
+        wheelMultiplier: 0.6,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      }}
+    >
       <Header />
       <main>
-        <Hero />
-        <About />
-        <Skill />
-        <Work />
-        <Review />
-        <Contact />
+        <StudioHero />
+        <StudioMarquee />
+        <StudioAbout />
+        <Services />
+        <WorkXReveal>
+          <StudioWork />
+        </WorkXReveal>
+        <StudioPhotography />
+        <StudioSkills />
+        <StudioTestimonials />
+        <StudioFaqs />
       </main>
-      <Footer />
+      <StudioFooter />
     </ReactLenis>
   );
 };

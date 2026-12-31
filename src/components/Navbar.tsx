@@ -2,9 +2,10 @@ import { useRef, useEffect, type MouseEvent } from 'react';
 
 interface NavbarProps {
   navOpen: boolean;
+  onNavigate?: () => void;
 }
 
-const Navbar = ({ navOpen }: NavbarProps) => {
+const Navbar = ({ navOpen, onNavigate }: NavbarProps) => {
   const lastActiveLink = useRef<HTMLAnchorElement | null>(null);
   const activeBox = useRef<HTMLDivElement | null>(null);
 
@@ -15,27 +16,70 @@ const Navbar = ({ navOpen }: NavbarProps) => {
     activeBox.current.style.width = lastActiveLink.current.offsetWidth + 'px';
     activeBox.current.style.height = lastActiveLink.current.offsetHeight + 'px';
   };
-  useEffect(initActiveBox, []);
-  window.addEventListener('resize', initActiveBox);
+
+  const setActiveLink = (link: HTMLAnchorElement) => {
+    lastActiveLink.current?.classList.remove('active');
+    link.classList.add('active');
+    lastActiveLink.current = link;
+    initActiveBox();
+  };
+
+  useEffect(() => {
+    let frame = 0;
+
+    const syncWithScroll = () => {
+      frame = 0;
+      const links = Array.from(
+        activeBox.current?.parentElement?.querySelectorAll<HTMLAnchorElement>(
+          'a.nav-link',
+        ) ?? [],
+      ).filter((link) => link.offsetWidth > 0);
+
+      let current = links[0];
+      let currentTop = -Infinity;
+      links.forEach((link) => {
+        const section = document.querySelector(link.getAttribute('href') ?? '');
+        if (!section) return;
+        const { top } = section.getBoundingClientRect();
+        if (top <= window.innerHeight / 2 && top > currentTop) {
+          current = link;
+          currentTop = top;
+        }
+      });
+
+      if (current && current !== lastActiveLink.current) setActiveLink(current);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(syncWithScroll);
+    };
+    const onResize = () => {
+      initActiveBox();
+      onScroll();
+    };
+
+    initActiveBox();
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      if (frame) cancelAnimationFrame(frame);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const activeCurrentLink = (event: MouseEvent<HTMLAnchorElement>) => {
-    const target = event.target as HTMLAnchorElement;
-    lastActiveLink.current?.classList.remove('active');
-    target.classList.add('active');
-    lastActiveLink.current = target;
-
-    if (!activeBox.current) return;
-    activeBox.current.style.top = target.offsetTop + 'px';
-    activeBox.current.style.left = target.offsetLeft + 'px';
-    activeBox.current.style.width = target.offsetWidth + 'px';
-    activeBox.current.style.height = target.offsetHeight + 'px';
+    setActiveLink(event.currentTarget);
+    onNavigate?.();
   };
 
   const navItems = [
-    { label: 'Home', link: '#home', className: 'nav-link active' },
-    { label: 'About', link: '#about', className: 'nav-link' },
-    { label: 'Work', link: '#work', className: 'nav-link' },
-    { label: 'Reviews', link: '#reviews', className: 'nav-link' },
+    { label: 'Home', link: '#studio-hero', className: 'nav-link active' },
+    { label: 'About', link: '#studio-about', className: 'nav-link' },
+    { label: 'Work', link: '#studio-work', className: 'nav-link' },
+    { label: 'Reviews', link: '#testimonials', className: 'nav-link' },
     { label: 'Contact', link: '#contact', className: 'nav-link md:hidden' },
   ];
 

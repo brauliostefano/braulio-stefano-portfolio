@@ -1,0 +1,145 @@
+@font-face {
+  font-family: 'MD Nichrome Test';
+  src: url('/fonts/md-nichrome-test/MDNichromeTest-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MD Nichrome Test';
+  src: url('/fonts/md-nichrome-test/MDNichromeTest-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MD Nichrome Test';
+  src: url('/fonts/md-nichrome-test/MDNichromeTest-Dark.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MD Nichrome Test';
+  src: url('/fonts/md-nichrome-test/MDNichromeTest-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MD Nichrome Test';
+  src: url('/fonts/md-nichrome-test/MDNichromeTest-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand: 255 98 0;
+  --white: 255 255 255;
+  --ink: 0 0 0;
+
+  --orange: 255 154 0;
+  --amber: 255 185 0;
+  --yellow: 255 204 0;
+  --blue: 1 49 255;
+
+  --paper: 248 238 232;
+  --mist: 227 229 232;
+  --silver: 207 209 211;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-scribble: cubic-bezier(0.33, 0, 0.4, 1);
+  --scribble-duration: 650ms;
+}
+
+.scribble {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color var(--scribble-duration) var(--ease-scribble),
+    transform 160ms var(--ease-out);
+}
+
+.scribble-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 0;
+  transition:
+    stroke-dashoffset var(--scribble-duration) var(--ease-scribble),
+    stroke-width var(--scribble-duration) var(--ease-scribble);
+}
+
+.scribble:focus-visible .scribble-path {
+  stroke-dashoffset: 0;
+  stroke-width: var(--scribble-width);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scribble:hover .scribble-path {
+    stroke-dashoffset: 0;
+    stroke-width: var(--scribble-width);
+  }
+}
+
+.press {
+  transition: transform 160ms var(--ease-out);
+}
+
+.scribble:active,
+.press:active {
+  transform: scale(0.97);
+}
+
+.hero-rise {
+  animation: hero-rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-cv-card {
+  transform-origin: bottom left;
+  transform: rotate(-2deg);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    visibility 200ms;
+}
+
+.hero-cv-card[data-open='false'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.95);
+  transition-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scribble-path {
+    transition: none;
+  }
+
+  .hero-rise {
+    animation-name: hero-fade;
+  }
+
+  .hero-cv-card[data-open='false'] {
+    transform: rotate(-2deg);
+  }
+}

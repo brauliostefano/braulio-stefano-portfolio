@@ -3,3 +3,17 @@ dist
 .DS_Store
 *.bak
 *.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+.agents/
+.claude/
+skills-lock.json
+/reviews/
+
+*.log
+vite.config.ts.timestamp-*
+coverage
+.vite

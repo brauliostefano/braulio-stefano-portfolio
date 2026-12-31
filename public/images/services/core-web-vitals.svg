@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 80 520 350" width="520" height="350" preserveAspectRatio="xMidYMid meet">
+  <style>
+    .wrap { transform-box: fill-box; transform-origin: center; animation: wrapFloat 4.8s ease-in-out infinite; }
+    .needle { transform-origin: 423px 276px; animation: needleSweep 3.8s ease-in-out infinite; }
+    .gauge-arc { stroke-dasharray: 264; stroke-dashoffset: 264; animation: arcFill 3.8s ease-in-out infinite; }
+    .badge { transform-box: fill-box; transform-origin: center; animation: badgePop 3.8s ease-in-out infinite; }
+    @keyframes wrapFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes needleSweep { 0%, 15% { transform: rotate(-68deg); } 50%, 75% { transform: rotate(52deg); } 100% { transform: rotate(-68deg); } }
+    @keyframes arcFill { 0%, 15% { stroke-dashoffset: 230; } 50%, 75% { stroke-dashoffset: 28; } 100% { stroke-dashoffset: 230; } }
+    @keyframes badgePop { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.06) rotate(-4deg); } }
+    @media (prefers-reduced-motion: reduce) { .wrap, .needle, .gauge-arc, .badge { animation: none; } }
+  </style>
+  <g class="wrap">
+    <path fill="rgb(251,211,189)" d="M188,108 C275,92 525,88 618,106 C644,111 652,128 652,156 L648,376 C647,398 634,406 610,408 C495,414 285,422 184,412 C156,409 148,392 152,362 C156,332 174,312 176,274 C178,236 164,192 168,148 C170,124 176,111 188,108 Z" />
+    <rect x="234" y="118" width="378" height="266" rx="18" fill="rgb(248,97,11)" />
+    <path fill="rgb(0,0,0)" d="M234,154 L234,136 C234,126 242,118 252,118 L594,118 C604,118 612,126 612,136 L612,154 Z" />
+    <circle cx="272" cy="136" r="8.5" fill="rgb(255,255,255)" />
+    <circle cx="301" cy="136" r="8.5" fill="rgb(255,255,255)" />
+    <circle cx="330" cy="136" r="8.5" fill="rgb(255,255,255)" />
+    <path d="M339,276 A84,84 0 0,1 507,276" fill="none" stroke="rgb(251,211,189)" stroke-width="24" stroke-linecap="round" />
+    <path class="gauge-arc" d="M339,276 A84,84 0 0,1 507,276" fill="none" stroke="rgb(0,0,0)" stroke-width="24" stroke-linecap="round" />
+    <g class="needle">
+      <line x1="423" y1="276" x2="423" y2="210" stroke="rgb(0,0,0)" stroke-width="11" stroke-linecap="round" />
+      <circle cx="423" cy="276" r="14" fill="rgb(251,211,189)" stroke="rgb(0,0,0)" stroke-width="9" />
+    </g>
+    <rect x="274" y="314" width="90" height="44" fill="rgb(251,211,189)" />
+    <rect x="378" y="314" width="90" height="44" fill="rgb(251,211,189)" />
+    <rect x="482" y="314" width="90" height="44" fill="rgb(251,211,189)" />
+    <g class="badge">
+      <polygon points="248,220 202,282 236,282 224,334 276,268 242,268" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="12" stroke-linejoin="round" transform="translate(8,6)" />
+      <polygon points="248,220 202,282 236,282 224,334 276,268 242,268" fill="rgb(251,211,189)" stroke="rgb(0,0,0)" stroke-width="9" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>
