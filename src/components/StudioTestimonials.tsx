@@ -37,10 +37,17 @@ const testimonials: Testimonial[] = [
 ];
 
 const STACK_ROTATIONS = [0, -6, 4, -3, 5, -4];
+const DECK = [
+  'translateY(10px) rotate(7.5deg)',
+  'translateY(-12px) rotate(-7deg)',
+  'translateY(14px) rotate(-8.5deg)',
+];
+const SWIPE_DISTANCE = 40;
 
 const StudioTestimonials = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const isAnimatingRef = useRef(false);
+  const touchStartRef = useRef<number | null>(null);
   const [exitingIndex, setExitingIndex] = useState<number | null>(null);
 
   const total = testimonials.length;
@@ -74,6 +81,15 @@ const StudioTestimonials = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }
 
+  function handleSwipe(endX: number) {
+    const startX = touchStartRef.current;
+    touchStartRef.current = null;
+    if (startX === null) return;
+    const distance = endX - startX;
+    if (distance < -SWIPE_DISTANCE) goNext();
+    if (distance > SWIPE_DISTANCE) goPrev();
+  }
+
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'ArrowRight') goNext();
@@ -103,7 +119,22 @@ const StudioTestimonials = () => {
           </h2>
         </div>
 
-        <div className="studio-card-stack" aria-live="polite">
+        <div
+          className="studio-card-stack"
+          aria-live="polite"
+          onTouchStart={(e) => {
+            touchStartRef.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => handleSwipe(e.changedTouches[0].clientX)}
+        >
+          {DECK.map((transform) => (
+            <div
+              key={transform}
+              className="deckCard sm:hidden"
+              style={{ transform }}
+              aria-hidden="true"
+            />
+          ))}
           {testimonials.map((item, idx) => {
             const offset = (idx - activeIndex + total) % total;
             const rot = STACK_ROTATIONS[offset] || 0;
@@ -122,13 +153,13 @@ const StudioTestimonials = () => {
                 }}
                 onClick={() => (idx === activeIndex ? goNext() : goTo(idx))}
               >
-                <h3 className="font-display font-semibold text-2xl sm:text-5xl text-center text-brand tracking-normal">
+                <h3 className="font-display font-bold text-[1.75rem] leading-[0.95] tracking-tight text-left sm:font-semibold sm:text-5xl sm:text-center text-brand sm:tracking-normal">
                   {item.headline}
                 </h3>
 
-                <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-5 sm:gap-8 items-center">
-                  <div className="flex flex-col items-center text-center">
-                    <figure className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden shadow-md border-2 border-brand/20 bg-paper">
+                <div className="mt-8 grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-5 sm:gap-8 items-center">
+                  <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 text-left sm:flex sm:flex-col sm:text-center">
+                    <figure className="row-span-2 w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden sm:shadow-md border sm:border-2 border-brand/20 bg-paper">
                       <img
                         src={item.imgSrc}
                         alt={item.name}
@@ -138,22 +169,24 @@ const StudioTestimonials = () => {
                         className="w-full h-full object-cover"
                       />
                     </figure>
-                    <p className="mt-3 font-display font-bold text-sm sm:text-base text-brand">
+                    <p className="self-end font-display font-bold text-lg leading-tight text-brand sm:mt-3 sm:self-auto sm:text-base">
                       {item.name}
                     </p>
-                    <p className="text-xs text-brand/80 font-medium">
+                    <p className="self-start text-[13px] text-brand font-medium sm:self-auto sm:text-xs sm:text-brand/80">
                       {item.role}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-sm sm:text-[17px] leading-relaxed font-medium text-brand">
-                      &ldquo;{item.quote}&rdquo;
+                    <p className="text-sm leading-[1.25] sm:text-[17px] sm:leading-relaxed sm:font-medium text-brand">
+                      <span className="max-sm:hidden">&ldquo;</span>
+                      {item.quote}
+                      <span className="max-sm:hidden">&rdquo;</span>
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex justify-end">
+                <div className="mt-4 hidden justify-end sm:flex">
                   <span className="text-[11px] font-display uppercase tracking-widest text-brand/55">
                     0{idx + 1} / 0{total}
                   </span>
@@ -163,7 +196,7 @@ const StudioTestimonials = () => {
           })}
         </div>
 
-        <div className="mt-10 sm:mt-12 flex items-center gap-4">
+        <div className="mt-12 hidden items-center gap-4 sm:flex">
           <button
             type="button"
             onClick={goPrev}
@@ -187,13 +220,24 @@ const StudioTestimonials = () => {
           </button>
         </div>
 
-        <p className="mt-4 text-xs text-paper/75">
-          Click the top card
-          <span className="hidden sm:inline">
-            {' '}
-            or the indicator lines on the right
-          </span>
+        <p className="mt-4 hidden text-xs text-paper/75 sm:block">
+          Click the top card or the indicator lines on the right
         </p>
+
+        <div className="deckNav sm:hidden">
+          {testimonials.map((item, idx) => (
+            <button
+              key={item.name}
+              type="button"
+              className={`deckNavButton${idx === activeIndex ? ' deckNavActive' : ''}`}
+              aria-label={`Go to testimonial ${idx + 1}`}
+              aria-current={idx === activeIndex}
+              onClick={() => goTo(idx)}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
 
         <nav
           aria-label="Testimonial progress"

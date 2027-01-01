@@ -536,7 +536,9 @@ body {
 
 @media (max-width: 640px) {
   .studio-card-stack {
-    min-height: 440px;
+    width: calc(100% - 2rem);
+    min-height: 326px;
+    touch-action: pan-y;
   }
 }
 
@@ -564,7 +566,10 @@ body {
 
 @media (max-width: 640px) {
   .studio-t-card {
-    padding: 26px 22px;
+    justify-content: flex-start;
+    padding: 20px 18px 22px;
+    border-radius: 9px;
+    box-shadow: none;
   }
 }
 
@@ -572,6 +577,42 @@ body {
   opacity: 0;
   transform: translate3d(0, -110%, 0) rotate(-12deg) scale(0.95) !important;
   pointer-events: none;
+}
+
+.deckCard {
+  grid-area: 1 / 1;
+  border: 1px solid rgb(var(--brand));
+  border-radius: 9px;
+  background: rgb(var(--paper));
+}
+
+.deckNav {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  margin-top: 3.5rem;
+}
+
+.deckNavButton {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 100%;
+}
+
+.deckNavButton span {
+  width: 2px;
+  height: 0.875rem;
+  border-radius: 999px;
+  background: rgb(var(--paper) / 0.45);
+  transition:
+    height 350ms var(--ease-out),
+    background-color 350ms ease;
+}
+
+.deckNavActive span {
+  height: 2.125rem;
+  background: #ffffff;
 }
 
 .studio-indicator-line {
