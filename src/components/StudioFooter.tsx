@@ -65,7 +65,7 @@ const StudioFooter = () => {
                     autoComplete="name"
                     required
                     placeholder="Your name"
-                    className="w-full bg-zinc-100 text-ink placeholder:text-zinc-400 text-sm rounded-xl px-3.5 py-3 outline-none ring-1 ring-inset ring-transparent focus:ring-brand/60 focus:bg-white transition-[box-shadow,background-color]"
+                    className="w-full bg-zinc-100 text-ink placeholder:text-zinc-400 text-base sm:text-sm rounded-xl px-3.5 py-3 outline-none ring-1 ring-inset ring-transparent focus:ring-brand/60 focus:bg-white transition-[box-shadow,background-color]"
                   />
                 </div>
 
@@ -83,7 +83,7 @@ const StudioFooter = () => {
                     autoComplete="email"
                     required
                     placeholder="you@email.com"
-                    className="w-full bg-zinc-100 text-ink placeholder:text-zinc-400 text-sm rounded-xl px-3.5 py-3 outline-none ring-1 ring-inset ring-transparent focus:ring-brand/60 focus:bg-white transition-[box-shadow,background-color]"
+                    className="w-full bg-zinc-100 text-ink placeholder:text-zinc-400 text-base sm:text-sm rounded-xl px-3.5 py-3 outline-none ring-1 ring-inset ring-transparent focus:ring-brand/60 focus:bg-white transition-[box-shadow,background-color]"
                   />
                 </div>
 
@@ -99,7 +99,7 @@ const StudioFooter = () => {
                     id="footer-message"
                     required
                     placeholder="Tell me about your project"
-                    className="w-full bg-zinc-100 text-ink placeholder:text-zinc-400 text-sm rounded-xl px-3.5 py-3 outline-none ring-1 ring-inset ring-transparent focus:ring-brand/60 focus:bg-white transition-[box-shadow,background-color] resize-y min-h-32"
+                    className="w-full bg-zinc-100 text-ink placeholder:text-zinc-400 text-base sm:text-sm rounded-xl px-3.5 py-3 outline-none ring-1 ring-inset ring-transparent focus:ring-brand/60 focus:bg-white transition-[box-shadow,background-color] resize-y min-h-32"
                   />
                 </div>
 

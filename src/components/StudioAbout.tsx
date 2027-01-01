@@ -200,7 +200,7 @@ const StudioAbout = () => {
       lastProgress = progress;
 
       if (cueRef.current) {
-        cueRef.current.style.opacity = progress > 0.02 ? '0' : '1';
+        cueRef.current.style.opacity = progress > 0.72 ? '0' : '1';
       }
 
       charRefs.current.forEach((el, idx) => {
@@ -331,6 +331,15 @@ const StudioAbout = () => {
               </span>
             ))}
           </div>
+        </div>
+
+        <div ref={cueRef} className="aboutCue lg:hidden" aria-hidden="true">
+          <span className="aboutCueTrack">
+            <span className="aboutCueDot" />
+          </span>
+          <span className="font-display font-bold text-xs text-ink">
+            Swipe up
+          </span>
         </div>
       </div>
     </section>
