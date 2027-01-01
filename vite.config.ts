@@ -27,5 +27,6 @@ const seo = (): Plugin => ({
 
 export default defineConfig({
   plugins: [react(), seo()],
-  base: '', 
+  base: '',
+  ssr: { noExternal: ['gsap', '@gsap/react'] },
 });
