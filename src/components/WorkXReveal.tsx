@@ -9,7 +9,8 @@ const WorkXReveal = ({ children }: { children: ReactNode }) => {
 
   useGSAP(
     () => {
-      if (!spacerRef.current || !xGroupRef.current) return;
+      const spacer = spacerRef.current;
+      if (!spacer || !xGroupRef.current) return;
 
       gsap.fromTo(
         xGroupRef.current,
@@ -19,10 +20,16 @@ const WorkXReveal = ({ children }: { children: ReactNode }) => {
           ease: 'none',
           transformOrigin: '50% 50%',
           scrollTrigger: {
-            trigger: spacerRef.current,
-            start: 'top top',
+            trigger: spacer,
+            start: () => {
+              const pause = parseFloat(
+                getComputedStyle(spacer).getPropertyValue('--xPause'),
+              );
+              return `top+=${(window.innerHeight * pause) / 100} top`;
+            },
             end: 'bottom bottom',
             scrub: true,
+            invalidateOnRefresh: true,
           },
         },
       );
@@ -31,14 +38,14 @@ const WorkXReveal = ({ children }: { children: ReactNode }) => {
   );
 
   useEffect(() => {
-    let frame = 0;
+    let timer = 0;
     const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
     });
     ro.observe(document.getElementById('root') ?? document.body);
     return () => {
-      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
       ro.disconnect();
     };
   }, []);

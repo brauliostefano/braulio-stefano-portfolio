@@ -186,6 +186,7 @@ const StudioAbout = () => {
     const section = sectionRef.current;
     if (!section) return;
     let rafId = 0;
+    let lastProgress = -1;
 
     function update() {
       const rect = section!.getBoundingClientRect();
@@ -195,6 +196,8 @@ const StudioAbout = () => {
       );
       const raw = -rect.top / scrollable;
       const progress = Math.max(0, Math.min(1, raw));
+      if (progress === lastProgress) return;
+      lastProgress = progress;
 
       if (cueRef.current) {
         cueRef.current.style.opacity = progress > 0.02 ? '0' : '1';
@@ -259,10 +262,7 @@ const StudioAbout = () => {
             A BIT ABOUT ME
           </div>
 
-          <p
-            className="font-display font-semibold  text-[2.8rem] sm:text-6xl md:text-[4.2rem] leading-[1.16] tracking-normal"
-            aria-label={ABOUT_SEGMENTS.map((s) => s.text).join('')}
-          >
+          <p className="font-display font-semibold text-[min(2.8rem,5.6vh)] sm:text-[min(3.75rem,10vh)] md:text-[min(4.2rem,10vh)] leading-[1.16] sm:leading-none tracking-normal">
             {ABOUT_SEGMENTS.map((seg, segIndex) => {
               const chars = renderSegmentChars(
                 seg.text,
@@ -274,6 +274,7 @@ const StudioAbout = () => {
                 charRefs,
               );
 
+              const readable = <span className="sr-only">{seg.text}</span>;
               const content = seg.href ? (
                 <a
                   href={seg.href}
@@ -281,10 +282,14 @@ const StudioAbout = () => {
                   rel="noreferrer"
                   className="about-link-word"
                 >
+                  {readable}
                   {chars}
                 </a>
               ) : (
-                chars
+                <>
+                  {readable}
+                  {chars}
+                </>
               );
 
               if (!seg.badge) return <span key={segIndex}>{content}</span>;

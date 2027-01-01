@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { works } from '../data/works';
+import type {
+  FocusEvent as ReactFocusEvent,
+  MouseEvent as ReactMouseEvent,
+} from 'react';
 
 const StudioWork = () => {
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -10,6 +14,7 @@ const StudioWork = () => {
   const targetOpacity = useRef(0);
   const currentOpacity = useRef(0);
   const reduceMotion = useRef(false);
+  const wakeRef = useRef<() => void>(() => {});
   const pointerClientX = useRef(0);
   const pointerClientY = useRef(0);
 
@@ -17,7 +22,10 @@ const StudioWork = () => {
     reduceMotion.current =
       window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 
-    let rafId = requestAnimationFrame(function tick() {
+    let rafId = 0;
+
+    function tick() {
+      let distance = 0;
       const ease = reduceMotion.current ? 1 : 0.45;
       const list = listRef.current;
       const preview = previewRef.current;
@@ -34,6 +42,9 @@ const StudioWork = () => {
 
         currentX.current += (targetX - currentX.current) * ease;
         currentY.current += (targetY - currentY.current) * ease;
+        distance =
+          Math.abs(targetX - currentX.current) +
+          Math.abs(targetY - currentY.current);
       }
 
       currentOpacity.current +=
@@ -43,20 +54,38 @@ const StudioWork = () => {
         preview.style.transform = `translate3d(${currentX.current}px, ${currentY.current}px, 0)`;
         preview.style.opacity = String(currentOpacity.current);
       }
-      rafId = requestAnimationFrame(tick);
-    });
+      const fading = Math.abs(targetOpacity.current - currentOpacity.current);
+      const moving =
+        targetOpacity.current === 1 || currentOpacity.current > 0.01;
+      rafId =
+        fading > 0.01 || (moving && distance > 0.5)
+          ? requestAnimationFrame(tick)
+          : 0;
+    }
 
-    return () => cancelAnimationFrame(rafId);
+    wakeRef.current = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+    const onScroll = () => {
+      if (targetOpacity.current === 1) wakeRef.current();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
-  function handleMouseMove(event: React.MouseEvent<HTMLDivElement>) {
+  function handleMouseMove(event: ReactMouseEvent<HTMLDivElement>) {
     pointerClientX.current = event.clientX;
     pointerClientY.current = event.clientY;
+    wakeRef.current();
   }
 
   function showPreview(
     index: number,
-    event?: React.MouseEvent | React.FocusEvent,
+    event?: ReactMouseEvent | ReactFocusEvent,
   ) {
     setActiveIndex(index);
     targetOpacity.current = 1;
@@ -64,11 +93,13 @@ const StudioWork = () => {
       pointerClientX.current = event.clientX;
       pointerClientY.current = event.clientY;
     }
+    wakeRef.current();
   }
 
   function hidePreview() {
     setActiveIndex(null);
     targetOpacity.current = 0;
+    wakeRef.current();
   }
 
   const activeProject = activeIndex !== null ? works[activeIndex] : null;

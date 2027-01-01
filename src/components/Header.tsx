@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Navbar from './Navbar';
+import UiIcon from './UiIcon';
 
 type HeaderTheme = 'light' | 'dark';
 
@@ -63,8 +64,8 @@ const Header = () => {
         className={`header-invert ${headerShown ? 'headerShown' : ''} fixed top-0 left-0 w-full h-20 flex items-center z-50`}
       >
         <div className="max-w-screen-2xl w-full mx-auto px-4 flex justify-between items-center md:px-6 md:grid-cols-[1fr,3fr,1fr]">
-          <h1>
-            <a href="/" className="logo">
+          <div>
+            <a href="/" className="logo" aria-label="Braulio Stefano, home">
               <img
                 src="/favicon.svg"
                 height={45}
@@ -72,16 +73,16 @@ const Header = () => {
                 alt="Braulio Stefano"
               />
             </a>
-          </h1>
+          </div>
 
           <div className="headerNavSlot relative">
             <button
               className={`menu-btn md:hidden ${navOpen ? 'is-open' : ''}`}
               onClick={() => setNavOpen((prev) => !prev)}
+              aria-label={navOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={navOpen}
             >
-              <span className="material-symbols-rounded text-[18px]">
-                {navOpen ? 'close' : 'menu'}
-              </span>
+              <UiIcon name={navOpen ? 'close' : 'menu'} />
             </button>
 
             <Navbar

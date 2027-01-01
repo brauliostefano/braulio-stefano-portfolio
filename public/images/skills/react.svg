@@ -5,20 +5,20 @@
 <path d="M24 28C26.2091 28 28 26.2091 28 24C28 21.7909 26.2091 20 24 20C21.7909 20 20 21.7909 20 24C20 26.2091 21.7909 28 24 28Z" fill="url(#paint3_linear_398_32)"/>
 <defs>
 <linearGradient id="paint0_linear_398_32" x1="24" y1="14" x2="24" y2="34" gradientUnits="userSpaceOnUse">
-<stop stop-color="#8BF2FF"/>
-<stop offset="1" stop-color="#6FC2CC"/>
+<stop stop-color="#FF8533"/>
+<stop offset="1" stop-color="#FF6200"/>
 </linearGradient>
 <linearGradient id="paint1_linear_398_32" x1="23.9515" y1="3.45514" x2="23.9515" y2="44.6" gradientUnits="userSpaceOnUse">
-<stop stop-color="#8BF2FF"/>
-<stop offset="1" stop-color="#6FC2CC"/>
+<stop stop-color="#FF8533"/>
+<stop offset="1" stop-color="#FF6200"/>
 </linearGradient>
 <linearGradient id="paint2_linear_398_32" x1="24.0243" y1="3.45111" x2="24.0243" y2="44.6" gradientUnits="userSpaceOnUse">
-<stop stop-color="#8BF2FF"/>
-<stop offset="1" stop-color="#6FC2CC"/>
+<stop stop-color="#FF8533"/>
+<stop offset="1" stop-color="#FF6200"/>
 </linearGradient>
 <linearGradient id="paint3_linear_398_32" x1="24" y1="20" x2="24" y2="28" gradientUnits="userSpaceOnUse">
-<stop stop-color="#8BF2FF"/>
-<stop offset="1" stop-color="#6FC2CC"/>
+<stop stop-color="#FF8533"/>
+<stop offset="1" stop-color="#FF6200"/>
 </linearGradient>
 </defs>
 </svg>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLenis } from 'lenis/react';
+import type { CSSProperties, ReactNode, Ref } from 'react';
 
 type Lane = 'left' | 'right';
 
@@ -14,7 +15,7 @@ interface ServiceItem {
   rotate: number;
   descOffsetX?: number;
   descOffsetY?: number;
-  icon: React.ReactNode;
+  icon: ReactNode;
   iconGap?: number;
   iconSize?: number;
   iconSizeMobile?: number;
@@ -35,7 +36,7 @@ const services: ServiceItem[] = [
     rotate: -4,
     descOffsetX: 50,
     descOffsetY: 40,
-    icon: <img src="/images/services/fullstack.svg" alt="" />,
+    icon: <img src="/images/services/fullstack.svg" loading="lazy" alt="" />,
     iconGap: 8,
     iconSize: 90,
     iconSizeMobile: 55,
@@ -54,7 +55,7 @@ const services: ServiceItem[] = [
     rotate: -5,
     descOffsetX: 14,
     descOffsetY: 28,
-    icon: <img src="/images/services/web3.svg" alt="" />,
+    icon: <img src="/images/services/web3.svg" loading="lazy" alt="" />,
     iconGap: 8,
     iconSize: 130,
     iconSizeMobile: 55,
@@ -73,7 +74,9 @@ const services: ServiceItem[] = [
     rotate: -4.5,
     descOffsetX: 46,
     descOffsetY: 35,
-    icon: <img src="/images/services/core-web-vitals.svg" alt="" />,
+    icon: (
+      <img src="/images/services/core-web-vitals.svg" loading="lazy" alt="" />
+    ),
     iconGap: 0,
     iconSize: 150,
     iconSizeMobile: 55,
@@ -91,7 +94,7 @@ const services: ServiceItem[] = [
     rotate: -5.5,
     descOffsetX: 0,
     descOffsetY: -10,
-    icon: <img src="/images/services/interaction.svg" alt="" />,
+    icon: <img src="/images/services/interaction.svg" loading="lazy" alt="" />,
     iconGap: 15,
     iconSize: 120,
     iconSizeMobile: 55,
@@ -110,7 +113,9 @@ const services: ServiceItem[] = [
     rotate: -6,
     descOffsetX: 14,
     descOffsetY: 38,
-    icon: <img src="/images/services/data-architecture.svg" alt="" />,
+    icon: (
+      <img src="/images/services/data-architecture.svg" loading="lazy" alt="" />
+    ),
     iconGap: 10,
     iconSize: 120,
     iconSizeMobile: 55,
@@ -129,7 +134,7 @@ const services: ServiceItem[] = [
     rotate: -3.5,
     descOffsetX: 34,
     descOffsetY: 38,
-    icon: <img src="/images/services/cloud-devops.svg" alt="" />,
+    icon: <img src="/images/services/cloud-devops.svg" loading="lazy" alt="" />,
     iconGap: 0,
     iconSize: 120,
     iconSizeMobile: 55,
@@ -148,7 +153,7 @@ const services: ServiceItem[] = [
     rotate: -4,
     descOffsetX: 30,
     descOffsetY: 40,
-    icon: <img src="/images/services/web-design.svg" alt="" />,
+    icon: <img src="/images/services/web-design.svg" loading="lazy" alt="" />,
     iconGap: 10,
     iconSize: 120,
     iconSizeMobile: 55,
@@ -165,6 +170,18 @@ const MOBILE_PATH_D =
   'M542.705 10C465.727 48.981 92.8237 79.5116 92.8237 185.592C92.8237 291.673 352.712 336 346.322 440.868C339.933 545.736 104.278 543.251 92.8237 652.131C79.6013 777.82 353.287 765.564 346.322 898.5C339.358 1031.44 63.9084 911.5 68 1046C72.0916 1180.5 335.245 1170.41 328.309 1279.59C320.5 1402.5 -37.4522 1513.46 -135.704 1545.09';
 
 const MOBILE_QUERY = '(max-width: 640px)';
+const DESIGN_WIDTH = 1512;
+const PILL_HALF_WIDTH = 126;
+
+function fluidOffset(px: number) {
+  const vw = ((px / DESIGN_WIDTH) * 100).toFixed(3);
+  return `${px < 0 ? 'max' : 'min'}(${px}px, ${vw}vw)`;
+}
+
+function keepInside(centerX: number) {
+  const limit = document.documentElement.clientWidth - PILL_HALF_WIDTH;
+  return Math.min(0, limit - centerX);
+}
 
 const APPROACH_LEAD = 0.07;
 const FOCUS_WINDOW = 0.045;
@@ -206,7 +223,7 @@ function renderPathCap(
   cx: number,
   cy: number,
   dir: 1 | -1,
-  ref: React.Ref<SVGGElement>,
+  ref: Ref<SVGGElement>,
 ) {
   return (
     <g ref={ref} style={{ transformOrigin: `${cx}px ${cy}px` }}>
@@ -262,13 +279,12 @@ const Services = () => {
     reduceMotion: boolean;
   } | null>(null);
 
-  const [isMobile, setIsMobile] = useState(
-    () => window.matchMedia(MOBILE_QUERY).matches,
-  );
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia(MOBILE_QUERY);
     const onChange = () => setIsMobile(query.matches);
+    onChange();
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
   }, []);
@@ -283,6 +299,8 @@ const Services = () => {
     return clamp01(scrolled / scrollable);
   }
 
+  const lastProgressRef = useRef(-1);
+
   function render() {
     const state = stateRef.current;
     const trackPath = trackPathRef.current;
@@ -291,6 +309,8 @@ const Services = () => {
     const { items, totalLength, reduceMotion } = state;
 
     const currentProgress = computeProgress();
+    if (currentProgress === lastProgressRef.current) return;
+    lastProgressRef.current = currentProgress;
     const drawOffset = totalLength * (1 - currentProgress);
     activePath.style.strokeDashoffset = `${drawOffset}`;
 
@@ -341,19 +361,26 @@ const Services = () => {
         const pillScale = computePillScale(currentProgress, arriveFrac);
 
         if (isUnderIcon) {
+          const anchor = pill.parentElement!.getBoundingClientRect();
+          const shiftX =
+            descOffsetX +
+            keepInside(anchor.left + anchor.width / 2 + descOffsetX);
           pill.style.left = '50%';
           pill.style.top = `calc(100% + ${descOffsetY}px)`;
-          pill.style.transform = `translate(calc(-50% + ${descOffsetX}px), 0) rotate(${pillRotate}deg) scale(${pillScale})`;
+          pill.style.transform = `translate(calc(-50% + ${shiftX}px), 0) rotate(${pillRotate}deg) scale(${pillScale})`;
         } else if (word) {
           const wrap = word.parentElement as HTMLElement | null;
           if (wrap) {
             const wordRect = word.getBoundingClientRect();
             const wrapRect = wrap.getBoundingClientRect();
             const centerX = wordRect.left - wrapRect.left + wordRect.width / 2;
+            const shiftX =
+              descOffsetX +
+              keepInside(wordRect.left + wordRect.width / 2 + descOffsetX);
             const centerY = wordRect.top - wrapRect.top + wordRect.height / 2;
             pill.style.left = `${centerX}px`;
             pill.style.top = `${centerY}px`;
-            pill.style.transform = `translate(calc(-50% + ${descOffsetX}px), calc(-50% + ${descOffsetY}px)) rotate(${pillRotate}deg) scale(${pillScale})`;
+            pill.style.transform = `translate(calc(-50% + ${shiftX}px), calc(-50% + ${descOffsetY}px)) rotate(${pillRotate}deg) scale(${pillScale})`;
           }
         }
       }
@@ -399,9 +426,15 @@ const Services = () => {
 
     stateRef.current = { items, totalLength, reduceMotion };
 
-    render();
-    window.addEventListener('resize', render);
-    return () => window.removeEventListener('resize', render);
+    const redraw = () => {
+      lastProgressRef.current = -1;
+      render();
+    };
+
+    redraw();
+    document.fonts.ready.then(redraw).catch(() => {});
+    window.addEventListener('resize', redraw);
+    return () => window.removeEventListener('resize', redraw);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMobile]);
 
@@ -462,10 +495,10 @@ const Services = () => {
                   style={
                     {
                       left: `${item.offsetX}%`,
-                      top: `${item.offsetY}px`,
+                      top: fluidOffset(item.offsetY),
                       '--servicesOffsetXMobile': `${item.offsetXMobile ?? 0}%`,
                       '--servicesOffsetYMobile': `${item.offsetYMobile ?? 0}px`,
-                    } as React.CSSProperties
+                    } as CSSProperties
                   }
                   ref={(el) => (blockRefs.current[index] = el)}
                 >
@@ -482,7 +515,7 @@ const Services = () => {
                             '--servicesIconSizeMobile':
                               item.iconSizeMobile ?? 55,
                             '--servicesIconGapMobile': `${item.iconGapMobile ?? 0}px`,
-                          } as React.CSSProperties
+                          } as CSSProperties
                         }
                         ref={(el) => (iconRefs.current[index] = el)}
                         aria-hidden="true"
@@ -515,7 +548,7 @@ const Services = () => {
                             '--servicesIconSizeMobile':
                               item.iconSizeMobile ?? 55,
                             '--servicesIconGapMobile': `${item.iconGapMobile ?? 0}px`,
-                          } as React.CSSProperties
+                          } as CSSProperties
                         }
                         ref={(el) => (iconRefs.current[index] = el)}
                         aria-hidden="true"

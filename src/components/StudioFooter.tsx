@@ -3,6 +3,7 @@ import ScribbleFill from './ScribbleFill';
 const StudioFooter = () => {
   return (
     <footer
+      data-reveal-once
       id="studio-footer"
       className="relative w-full bg-brand text-white overflow-hidden pt-16 sm:pt-24 pb-6 px-6 sm:px-10"
     >
@@ -37,17 +38,6 @@ const StudioFooter = () => {
               <br />
               website
             </h2>
-
-            <a
-              href="#contact"
-              className="scribble mt-8 inline-flex items-center gap-3 bg-ink text-white font-display font-semibold text-sm rounded-full pl-5 pr-2 py-2"
-            >
-              <ScribbleFill from="left" color="ink" />
-              <span>Let&rsquo;s Talk</span>
-              <span className="w-8 h-8 rounded-full bg-brand text-ink flex items-center justify-center font-bold text-sm">
-                &#8599;
-              </span>
-            </a>
           </div>
 
           <div id="contact" className="lg:col-span-7 scroll-mt-24">
@@ -189,18 +179,21 @@ const StudioFooter = () => {
           </div>
 
           <div className="flex flex-col gap-2 text-sm sm:text-base font-display font-medium text-white/90 reveal-up">
-            <p>Available worldwide</p>
+            <p>
+              Available worldwide, from Mexico City and Buenos Aires to Spain,
+              the US, the UK and Canada
+            </p>
             <p>Handmade by this human. Well, digitally</p>
           </div>
         </div>
 
-        <div className="pt-4">
+        <div className="footerLogoWrap pt-4">
           <div className="studio-footer-mega-logo w-full flex items-baseline justify-between tracking-tighter reveal-up">
             <span>Braulio</span>
             <span>Stefano</span>
           </div>
         </div>
-        <p className="text-left ml-5 text-xs font-display font-medium text-white/85 mb-2">
+        <p className="text-left ml-5 mt-3 text-xs font-display font-medium text-white/85 mb-2">
           &copy; Copyright 2027 - Braulio Stefano
         </p>
       </div>

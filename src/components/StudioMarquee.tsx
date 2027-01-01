@@ -38,7 +38,7 @@ const StudioMarquee = () => {
       if (phraseLength > 0 && totalLength > 0) {
         offsetPx = (offsetPx + SPEED_PX_PER_SEC * dt) % phraseLength;
         const offsetPercent = (offsetPx / totalLength) * 100;
-        tp!.setAttribute('startOffset', `-${offsetPercent.toFixed(4)}%`);
+        tp!.setAttribute('startOffset', `${(-offsetPercent).toFixed(4)}%`);
       }
 
       rafId = requestAnimationFrame(tick);
@@ -49,8 +49,18 @@ const StudioMarquee = () => {
       document.fonts.ready.then(measureLengths).catch(() => {});
     }
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const views = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(rafId);
+      if (!entry.isIntersecting) return;
+      last = performance.now();
+      rafId = requestAnimationFrame(tick);
+    });
+    views.observe(path.ownerSVGElement ?? path);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      views.disconnect();
+    };
   }, []);
 
   return (
